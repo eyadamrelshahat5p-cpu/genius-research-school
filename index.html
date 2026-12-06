@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسلسل الهيكلي للذكاء الاصطناعي</title>
+<meta name="description" content="موقع يشرح العلاقة بين الذكاء الاصطناعي وتعلم الآلة والتعلم العميق والذكاء الاصطناعي التوليدي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"></noscript>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f0f7fa;color:#0d1f33;font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9;font-size:20px}
+a{color:#1670a8}
+nav{position:sticky;top:0;z-index:10;background:#0a2a4d;overflow-x:auto;white-space:nowrap;padding:0 8px}
+nav a{display:inline-block;color:#fff;text-decoration:none;padding:16px 16px;font-size:18px}
+nav a:focus{outline:3px solid #ffd166;outline-offset:-3px}
+header{background:#0a2a4d;color:#fff;padding:64px 20px 72px}
+.wrap{max-width:1000px;margin:0 auto}
+header h1{margin:0 0 14px;font-size:46px;line-height:1.4}
+header p{margin:0;color:#cfe6f3;font-size:23px}
+section{padding:60px 20px}
+section:nth-of-type(even){background:#fff}
+h2{margin:0 0 20px;font-size:36px;color:#0a2a4d}
+h3{margin:0 0 8px;font-size:25px}
+p{margin:0 0 14px}
+.rings{display:block;width:100%;max-width:460px;height:auto;margin:10px auto 0}
+.card{background:#fff;border:1px solid #cfe3ee;border-right:8px solid var(--c);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+section:nth-of-type(even) .card{background:#f0f7fa}
+.card p{margin:0}
+.c1{--c:#a7e0e8}.c2{--c:#5fc0cf}.c3{--c:#1f8fa8}.c4{--c:#0a2a4d}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
+th,td{border:1px solid #c5dbe8;padding:14px 16px;text-align:right;vertical-align:top}
+th{background:#dff0f7}
+ul.tl{list-style:none;margin:0;padding:0;border-right:3px solid #1f8fa8}
+ul.tl li{padding:0 22px 22px 0}
+ul.tl b{color:#1670a8}
+.q{background:#f0f7fa;border:1px solid #cfe3ee;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.q p{font-weight:bold;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;font:inherit;background:#fff;border:1px solid #b3cfe0;border-radius:8px;padding:14px 16px;margin-bottom:10px;font-size:19px;cursor:pointer;color:#0d1f33}
+.opt:focus{outline:3px solid #ffd166}
+.opt.ok{background:#d9f3df;border-color:#2f9e4f}
+.opt.no{background:#fde0e0;border-color:#d14343}
+.res{font-weight:bold;margin-top:10px}
+.team{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.member{background:#f0f7fa;border:1px solid #cfe3ee;border-top:6px solid #1f8fa8;border-radius:12px;padding:20px 22px}
+.member h3{margin:0 0 6px;font-size:23px}
+.member p{margin:0;color:#3b5670;font-size:19px}
+.sup{max-width:1000px;margin:14px auto 0;text-align:left;direction:rtl;color:#fff;font-weight:bold}
+.sup span{display:inline-block;direction:rtl}
+.term{background:#fff;border:1px solid #cfe3ee;border-right:8px solid #1f8fa8;border-radius:12px;padding:16px 22px;margin-bottom:14px}
+.term h3{margin:0 0 6px}
+.term p{margin:0}
+details{background:#f0f7fa;border:1px solid #cfe3ee;border-radius:12px;padding:6px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:bold;padding:12px 0;font-size:21px;color:#0a2a4d}
+summary:focus{outline:3px solid #ffd166}
+details p{margin:0 0 14px}
+nav a.on{background:#1f8fa8}
+.btn{display:inline-block;background:#0a2a4d;color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold}
+.btn:focus{outline:3px solid #ffd166;outline-offset:2px}
+[hidden]{display:none!important}
+html{scroll-padding-top:60px}
+.more{display:block;margin-top:10px;font-weight:bold;color:#1670a8}
+.term h3 a{color:#0a2a4d}
+td a{font-weight:bold;color:#1670a8}
+.crumb{font-size:17px;color:#3b5670;margin-bottom:12px}
+.crumb a{color:#1670a8}
+.pill{display:inline-block;background:#dff0f7;color:#0a2a4d;border-radius:20px;padding:4px 16px;font-size:17px;font-weight:bold;margin-bottom:10px}
+.sum{background:#0a2a4d;color:#fff;border-radius:12px;padding:20px 24px;font-size:22px;margin:14px 0 22px}
+.dsec{background:#fff;border:1px solid #cfe3ee;border-right:8px solid #1f8fa8;border-radius:12px;padding:18px 24px;margin-bottom:16px}
+.dsec h2{font-size:26px;margin:0 0 8px}
+.dsec p{margin:0}
+.dsec ul{margin:0;padding-right:24px}
+.rel{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:24px}
+.rel a{display:block;background:#fff;border:1px solid #cfe3ee;border-top:6px solid #1f8fa8;border-radius:12px;padding:14px 18px;text-decoration:none;color:#0a2a4d;font-weight:bold}
+.rel small{display:block;color:#3b5670;font-weight:normal;font-size:16px}
+#detail{padding:36px 20px 60px}
+.dtitle{color:#0a2a4d;font-size:38px;margin:4px 0;line-height:1.4}
+.drel{color:#0a2a4d}
+button.btn{border:0;font:inherit;font-weight:bold;cursor:pointer}
+.qactions{margin-top:14px}
+ol.refs{direction:ltr;text-align:left;padding-left:24px;line-height:1.8}
+ol.refs li{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{background:#0a2a4d;color:#cfe6f3;text-align:center;padding:36px 20px;font-size:19px}
+</style>
+</head>
+<body>
+
+<nav id="mainnav">
+<a href="#home">الرئيسية</a>
+<a href="#levels">المستويات</a>
+<a href="#uses">التطبيقات والتحديات</a>
+<a href="#history">التاريخ</a>
+<a href="#terms">المصطلحات</a>
+<a href="#faq">الأسئلة والاختبار</a>
+<a href="#ethics">الأخلاقيات والخاتمة</a>
+<a href="#team">الفريق</a>
+<a href="#refs">المراجع</a>
+</nav>
+
+<div id="homeview">
+<header id="home">
+<div class="wrap">
+<h1>التسلسل الهيكلي للذكاء الاصطناعي</h1>
+<p>AI، ML، DL، GenAI: كل مفهوم منها يقع داخل المفهوم الذي قبله.</p>
+</div>
+</header>
+
+<section id="intro">
+<div class="wrap">
+<h2>مقدمة</h2>
+<p>يسمع الناس كلمات كثيرة عن الذكاء الاصطناعي، مثل تعلم الآلة والتعلم العميق والذكاء الاصطناعي التوليدي، وقد يظنون أنها أسماء لشيء واحد. الحقيقة أنها مستويات متداخلة، كل مستوى جزء من المستوى الأكبر منه.</p>
+<p>يهدف هذا الموقع إلى توضيح هذا التسلسل بشكل مبسط، مع رسم توضيحي وجدول مقارنة وخط زمني واختبار قصير.</p>
+<svg class="rings" viewBox="0 0 320 320" role="img" aria-label="أربع دوائر متداخلة: الذكاء الاصطناعي يحتوي تعلم الآلة، وهو يحتوي التعلم العميق، وهو يحتوي الذكاء الاصطناعي التوليدي">
+<circle cx="160" cy="160" r="150" fill="#d9eef7" stroke="#7fa8c2"/>
+<circle cx="160" cy="203" r="107" fill="#aedbea" stroke="#7fa8c2"/>
+<circle cx="160" cy="236" r="74" fill="#6fb7d6" stroke="#7fa8c2"/>
+<circle cx="160" cy="262" r="48" fill="#0a2a4d"/>
+<text x="160" y="62" font-size="20" font-weight="bold" text-anchor="middle" fill="#0d1f33">AI</text>
+<text x="160" y="142" font-size="18" font-weight="bold" text-anchor="middle" fill="#0d1f33">ML</text>
+<text x="160" y="205" font-size="16" font-weight="bold" text-anchor="middle" fill="#0d1f33">DL</text>
+<text x="160" y="266" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">GenAI</text>
+</svg>
+</div>
+</section>
+
+<section id="levels">
+<div class="wrap">
+<h2>المستويات الأربعة</h2>
+
+<div class="card c1">
+<h3>1) الذكاء الاصطناعي (AI)</h3>
+<p>هو أي نظام حاسوبي يؤدي مهام تحتاج عادة إلى ذكاء بشري، مثل الفهم واتخاذ القرار والتخطيط. أمثلته: المساعدات الصوتية، السيارات ذاتية القيادة، وبرامج الشطرنج.</p>
+<p><a class="more" href="#t-ai">اقرأ الصفحة الكاملة</a></p>
+</div>
+
+<div class="card c2">
+<h3>2) تعلم الآلة (ML)</h3>
+<p>جزء من الذكاء الاصطناعي، تتعلم فيه الآلة من البيانات بدل أن يكتب المبرمج كل القواعد يدويا. أمثلته: اقتراح الأفلام، كشف الاحتيال البنكي، وتصفية الرسائل المزعجة.</p>
+<p><a class="more" href="#t-ml">اقرأ الصفحة الكاملة</a></p>
+</div>
+
+<div class="card c3">
+<h3>3) التعلم العميق (DL)</h3>
+<p>جزء من تعلم الآلة يستخدم شبكات عصبية اصطناعية متعددة الطبقات، ويحقق نتائج قوية في الصور والصوت واللغة. أمثلته: التعرف على الوجوه، الترجمة الآلية، وتحويل الكلام إلى نص.</p>
+<p><a class="more" href="#t-dl">اقرأ الصفحة الكاملة</a></p>
+</div>
+
+<div class="card c4">
+<h3>4) الذكاء الاصطناعي التوليدي (GenAI)</h3>
+<p>نماذج تعلم عميق تنشئ محتوى جديدا مثل النصوص والصور والأصوات والأكواد البرمجية. أمثلته: روبوتات المحادثة، وتوليد الصور، وتلخيص النصوص.</p>
+<p><a class="more" href="#t-genai">اقرأ الصفحة الكاملة</a></p>
+</div>
+</div>
+</section>
+
+<section id="compare">
+<div class="wrap">
+<h2>جدول المقارنة</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>المستوى</th><th>الفكرة</th><th>حجم البيانات</th><th>مثال</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#t-ai">AI</a></td><td>محاكاة الذكاء البشري</td><td>قد لا يحتاج بيانات إذا اعتمد على قواعد جاهزة</td><td>برنامج شطرنج قائم على قواعد</td></tr>
+<tr><td><a href="#t-ml">ML</a></td><td>التعلم من البيانات</td><td>متوسط</td><td>تصفية الرسائل المزعجة</td></tr>
+<tr><td><a href="#t-dl">DL</a></td><td>شبكات عصبية عميقة</td><td>كبير</td><td>التعرف على الوجوه</td></tr>
+<tr><td><a href="#t-genai">GenAI</a></td><td>إنشاء محتوى جديد</td><td>كبير جدا</td><td>روبوتات المحادثة وتوليد الصور</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="uses">
+<div class="wrap">
+<h2>تطبيقات في حياتنا اليومية</h2>
+<div class="card c1"><h3>في التعليم</h3><p>منصات تقترح دروسا حسب مستوى الطالب، وأدوات تساعد في الترجمة والتلخيص وتصحيح الأخطاء.</p></div>
+<div class="card c2"><h3>في الصحة</h3><p>برامج تساعد الأطباء على قراءة صور الأشعة واكتشاف المؤشرات المبكرة لبعض الأمراض.</p></div>
+<div class="card c3"><h3>في النقل</h3><p>تطبيقات الخرائط تتوقع الزحام وتقترح أسرع طريق، والسيارات الحديثة تساعد السائق على تجنب الحوادث.</p></div>
+<div class="card c4"><h3>في الترفيه</h3><p>اقتراح الأفلام والأغاني، وتوليد الصور والمؤثرات في الألعاب والفيديوهات.</p></div>
+</div>
+</section>
+
+<section id="pros">
+<div class="wrap">
+<h2>المميزات والتحديات</h2>
+<div class="card c2"><h3>المميزات</h3><p>توفير الوقت والجهد، وسرعة تحليل كميات كبيرة من البيانات، ودعم اتخاذ القرار، وتسهيل الوصول إلى المعلومات.</p></div>
+<div class="card c4"><h3>التحديات</h3><p>احتمال وجود أخطاء أو معلومات غير دقيقة، والتحيز الذي قد يأتي من البيانات، والحاجة إلى حماية الخصوصية، وأهمية المراجعة البشرية لنتائج النماذج.</p></div>
+</div>
+</section>
+
+<section id="history">
+<div class="wrap">
+<h2>الخط الزمني</h2>
+<ul class="tl">
+<li><b>1956:</b> ظهر مصطلح «الذكاء الاصطناعي» في ورشة عمل دارتموث.</li>
+<li><b>الثمانينيات والتسعينيات:</b> انتشرت خوارزميات تعلم الآلة وتحسنت قدرات الحواسيب.</li>
+<li><b>2012:</b> حققت شبكة عصبية عميقة تقدما كبيرا في مسابقة التعرف على الصور، وبدأ عصر التعلم العميق.</li>
+<li><b>2017:</b> ظهرت بنية «المحول» (Transformer) التي مهدت لنماذج اللغة الكبيرة.</li>
+<li><b>2022 وما بعدها:</b> انتشر الذكاء الاصطناعي التوليدي بين عامة الناس.</li>
+</ul>
+</div>
+</section>
+
+<section id="terms">
+<div class="wrap">
+<h2>مصطلحات مهمة</h2>
+<p>اضغط على أي مصطلح لتفتح صفحته الخاصة.</p>
+<div class="term"><h3><a href="#t-algorithm">الخوارزمية</a></h3><p>مجموعة خطوات واضحة ومرتبة يتبعها الحاسوب لحل مشكلة أو تنفيذ مهمة.</p></div>
+<div class="term"><h3><a href="#t-data">البيانات</a></h3><p>المعلومات التي يتعلم منها النموذج، مثل الصور والنصوص والأرقام والأصوات.</p></div>
+<div class="term"><h3><a href="#t-model">النموذج</a></h3><p>البرنامج الذي نتج عن عملية التعلم، ويستطيع تقديم إجابات أو توقعات بناء على ما تعلمه.</p></div>
+<div class="term"><h3><a href="#t-training">التدريب</a></h3><p>مرحلة تعرض فيها البيانات على النموذج ليتعلم منها الأنماط ويحسن أداءه.</p></div>
+<div class="term"><h3><a href="#t-nn">الشبكة العصبية</a></h3><p>نظام مستوحى من طريقة عمل الدماغ، يتكون من طبقات من الوحدات المترابطة، وهو أساس التعلم العميق.</p></div>
+<div class="term"><h3><a href="#t-llm">نموذج اللغة الكبير (LLM)</a></h3><p>نموذج توليدي مدرب على كميات ضخمة من النصوص، يستطيع فهم اللغة وكتابتها.</p></div>
+<div class="term"><h3><a href="#t-bias">التحيز</a></h3><p>ميل النموذج إلى نتائج غير عادلة بسبب نقص التنوع أو أخطاء في بيانات التدريب.</p></div>
+<div class="term"><h3><a href="#t-halluc">الهلوسة</a></h3><p>أن يقدم النموذج التوليدي معلومة تبدو مقنعة لكنها غير صحيحة.</p></div>
+<div class="term"><h3><a href="#t-prompt">الأمر (Prompt)</a></h3><p>النص أو الطلب الذي يكتبه المستخدم ليوجه النموذج التوليدي.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>أسئلة شائعة</h2>
+<p>اضغط على السؤال لتظهر الإجابة.</p>
+<details><summary>هل الذكاء الاصطناعي هو نفسه تعلم الآلة؟</summary><p>لا. تعلم الآلة جزء من الذكاء الاصطناعي، وليس كل أنظمة الذكاء الاصطناعي تعتمد عليه.</p></details>
+<details><summary>ما الفرق بين التعلم العميق وتعلم الآلة؟</summary><p>التعلم العميق نوع من تعلم الآلة يستخدم شبكات عصبية متعددة الطبقات، وغالبا يحتاج بيانات أكثر وقدرة حوسبة أكبر.</p></details>
+<details><summary>هل الذكاء الاصطناعي التوليدي يفهم مثل الإنسان؟</summary><p>لا. هو يتعلم أنماطا من البيانات ويولد محتوى مناسبا لها، لكنه قد يخطئ، ولذلك تجب مراجعة نتائجه.</p></details>
+<details><summary>هل يمكن أن يحل الذكاء الاصطناعي محل البشر؟</summary><p>هو يساعد في كثير من المهام ويغير بعض الوظائف، لكن الإنسان يظل مسؤولا عن القرارات والمراجعة والإبداع.</p></details>
+<details><summary>كيف أستخدمه بأمان في دراستي؟</summary><p>استخدمه للفهم والتلخيص والتدريب، وتأكد من المعلومات من مصادر موثوقة، ولا تنسخ إجاباته دون فهم أو ذكر المصدر.</p></details>
+</div>
+</section>
+
+<section id="quiz">
+<div class="wrap">
+<h2>اختبر نفسك</h2>
+<p>اختر إجابة كل سؤال لتعرف نتيجتك.</p>
+<div id="quizbox"></div>
+<p class="res" id="score"></p>
+<div class="qactions" id="qactions"></div>
+<noscript><p>الاختبار يحتاج تفعيل جافا سكريبت في المتصفح.</p></noscript>
+</div>
+</section>
+
+<section id="ethics">
+<div class="wrap">
+<h2>أخلاقيات الذكاء الاصطناعي</h2>
+<div class="card c1"><h3>الخصوصية</h3><p>يجب ألا نشارك مع أي أداة معلومات شخصية أو بيانات خاصة بنا أو بغيرنا دون داعٍ.</p></div>
+<div class="card c2"><h3>العدالة وعدم التحيز</h3><p>تعتمد النماذج على بيانات بشرية قد تحمل أخطاء أو انحيازات، لذلك نراجع النتائج ولا نعتبرها حقيقة مطلقة.</p></div>
+<div class="card c3"><h3>الأمانة العلمية</h3><p>عند الاستفادة من أداة ذكاء اصطناعي في بحث أو واجب، نذكر ذلك ونتأكد من المعلومات من مصادر موثوقة.</p></div>
+<div class="card c4"><h3>المسؤولية</h3><p>الإنسان هو المسؤول عن القرار النهائي، ولا يجوز تحميل الأداة مسؤولية الخطأ.</p></div>
+</div>
+</section>
+
+<section id="future">
+<div class="wrap">
+<h2>مستقبل الذكاء الاصطناعي</h2>
+<p>من المتوقع أن تصبح النماذج أكثر قدرة على التعامل مع النص والصورة والصوت معا، وأن تدخل في مجالات أكثر مثل التعليم المخصص والرعاية الصحية والبحث العلمي.</p>
+<p>وفي المقابل ستزداد أهمية المهارات البشرية: التفكير الناقد، والإبداع، والتحقق من المعلومات، والتعلم المستمر. لذلك فإن أفضل استعداد للمستقبل هو أن نفهم هذه التقنيات ونستخدمها بوعي.</p>
+</div>
+</section>
+
+<section id="end">
+<div class="wrap">
+<h2>الخاتمة</h2>
+<p>الذكاء الاصطناعي هو المظلة الكبرى، وتعلم الآلة جزء منه، والتعلم العميق جزء من تعلم الآلة، والذكاء الاصطناعي التوليدي تطبيق حديث للتعلم العميق ينتج محتوى جديدا. فهم هذا التسلسل يساعدنا على استخدام المصطلحات بشكل صحيح وعلى معرفة قدرات كل تقنية وحدودها.</p>
+</div>
+</section>
+
+<section id="team">
+<div class="wrap">
+<h2>فريق العمل</h2>
+<div class="team">
+<div class="member"><h3>إياد عمرو</h3><p>قائد الفريق ومنسق المهام</p></div>
+<div class="member"><h3>أنس ياسر</h3><p>كتابة المحتوى العلمي والشرح</p></div>
+<div class="member"><h3>عمر حازم</h3><p>تصميم الموقع وتنسيق الألوان</p></div>
+<div class="member"><h3>عمر إسلام</h3><p>البرمجة وإعداد الاختبار التفاعلي</p></div>
+<div class="member"><h3>محمد كامل</h3><p>البحث وجمع المراجع</p></div>
+<div class="member"><h3>أحمد كامل</h3><p>المراجعة النهائية واختبار الموقع</p></div>
+</div>
+</div>
+</section>
+
+<section id="refs">
+<div class="wrap">
+<h2>المراجع</h2>
+<p>نظام التوثيق المستخدم: APA (الإصدار 7). تاريخ الاطلاع على المصادر الإلكترونية: 6 ديسمبر 2026.</p>
+<ol class="refs" lang="en">
+<li>Russell, S., &amp; Norvig, P. (2021). <i>Artificial intelligence: A modern approach</i> (4th ed.). Pearson. <a href="https://aima.cs.berkeley.edu" target="_blank" rel="noopener">https://aima.cs.berkeley.edu</a></li>
+<li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <i>Deep learning</i>. MIT Press. <a href="https://www.deeplearningbook.org" target="_blank" rel="noopener">https://www.deeplearningbook.org</a></li>
+<li>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <i>Nature, 521</i>(7553), 436–444. <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener">https://doi.org/10.1038/nature14539</a></li>
+<li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems, 30</i>. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">https://arxiv.org/abs/1706.03762</a></li>
+<li>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (1955). <i>A proposal for the Dartmouth summer research project on artificial intelligence</i>. <a href="http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener">http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html</a></li>
+</ol>
+<p>ملاحظة: يمكن تعديل تنسيق المراجع حسب نظام التوثيق الذي تطلبه المعلمة.</p>
+</div>
+</section>
+</div>
+
+<main id="detail" hidden><div class="wrap" id="dbody"></div></main>
+
+<footer>
+<div>بحث في مادة البرمجة والذكاء الاصطناعي</div>
+<div class="sup"><span>تحت إشراف ميس جهاد</span></div>
+</footer>
+
+<script>
+(function () {
+  var questions = [
+    { q: "أي مفهوم هو الأوسع بين هذه المفاهيم؟", o: ["الذكاء الاصطناعي", "التعلم العميق", "الذكاء الاصطناعي التوليدي"], a: 0 },
+    { q: "تعلم الآلة هو جزء من:", o: ["التعلم العميق", "الذكاء الاصطناعي", "الذكاء الاصطناعي التوليدي"], a: 1 },
+    { q: "ما الذي يميز التعلم العميق؟", o: ["استخدام شبكات عصبية متعددة الطبقات", "عدم الحاجة إلى بيانات", "كتابة كل القواعد يدويا"], a: 0 },
+    { q: "ما وظيفة الذكاء الاصطناعي التوليدي؟", o: ["حذف البيانات", "إنشاء محتوى جديد", "تسريع الإنترنت"], a: 1 },
+    { q: "أي مثال يعد من الذكاء الاصطناعي التوليدي؟", o: ["تصفية الرسائل المزعجة", "روبوت محادثة يكتب نصا", "آلة حاسبة"], a: 1 }
+  ];
+  var box = document.getElementById("quizbox");
+  var scoreEl = document.getElementById("score");
+  var actions = document.getElementById("qactions");
+  if (!box || !scoreEl || !actions) { return; }
+
+  function build() {
+    box.textContent = "";
+    scoreEl.textContent = "";
+    actions.textContent = "";
+    var answered = 0, score = 0;
+    questions.forEach(function (item, qi) {
+      var wrap = document.createElement("div");
+      wrap.className = "q";
+      var title = document.createElement("p");
+      title.textContent = (qi + 1) + ". " + item.q;
+      wrap.appendChild(title);
+      var done = false;
+      var buttons = [];
+      item.o.forEach(function (text, oi) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = text;
+        b.addEventListener("click", function () {
+          if (done) { return; }
+          done = true;
+          answered++;
+          if (oi === item.a) { score++; b.className = "opt ok"; }
+          else { b.className = "opt no"; buttons[item.a].className = "opt ok"; }
+          if (answered === questions.length) {
+            scoreEl.textContent = "نتيجتك: " + score + " من " + questions.length + (score >= 4 ? " - ممتاز!" : " - راجع الشرح وحاول مرة أخرى.");
+            var r = document.createElement("button");
+            r.type = "button";
+            r.className = "btn";
+            r.textContent = "إعادة الاختبار";
+            r.addEventListener("click", function () {
+              build();
+              var sec = document.getElementById("quiz");
+              if (sec) { sec.scrollIntoView(); }
+            });
+            actions.appendChild(r);
+          }
+        });
+        buttons.push(b);
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+    });
+  }
+  build();
+})();
+</script>
+<script>
+(function () {
+  var T = {"ai": {"t": "الذكاء الاصطناعي (AI)", "tag": "المستوى 1 من 4: المظلة الكبرى", "sum": "قدرة الأنظمة الحاسوبية على تنفيذ مهام تتطلب عادة ذكاء بشريا.", "secs": [["التعريف", "الذكاء الاصطناعي فرع من علوم الحاسوب يهتم ببناء أنظمة تستطيع الفهم والاستنتاج والتعلم واتخاذ القرار وحل المشكلات. وهو أوسع المفاهيم في هذا التسلسل، لأن كل ما بعده (تعلم الآلة والتعلم العميق والتوليدي) يقع داخله."], ["كيف يعمل؟", "هناك طريقتان رئيسيتان: الأولى أن يكتب المبرمج قواعد واضحة يتبعها النظام (إذا حدث كذا فافعل كذا)، والثانية أن يتعلم النظام القواعد بنفسه من البيانات، وهذه هي فكرة تعلم الآلة."], ["أبرز مجالاته", ["فهم اللغة الطبيعية", "الرؤية الحاسوبية (فهم الصور)", "التعرف على الكلام", "الروبوتات", "أنظمة التوصية", "أنظمة الخبراء ودعم القرار"]], ["أمثلة", ["المساعدات الصوتية", "السيارات ذاتية القيادة", "برامج الشطرنج", "تطبيقات الخرائط وتوقع الزحام"]], ["مكانه في التسلسل", "هو المستوى الأكبر ويحتوي بداخله تعلم الآلة. ليس كل نظام ذكاء اصطناعي يتعلم من البيانات، لكن كل نظام تعلم آلة هو ذكاء اصطناعي."], ["المميزات والحدود", "يسرع العمل ويقلل الأخطاء المتكررة، لكنه يحتاج إلى مراجعة بشرية، وقد يخطئ إذا واجه موقفا لم يتدرب عليه."]], "rel": ["ml", "algorithm", "model"]}, "ml": {"t": "تعلم الآلة (ML)", "tag": "المستوى 2 من 4: داخل الذكاء الاصطناعي", "sum": "أن تتعلم الآلة من البيانات وتحسن أداءها مع الخبرة بدل أن نكتب لها كل القواعد.", "secs": [["التعريف", "تعلم الآلة مجال يمنح الحاسوب القدرة على اكتشاف الأنماط في البيانات واستخدامها في التنبؤ أو اتخاذ القرار، دون أن يكتب المبرمج قاعدة مفصلة لكل حالة."], ["خطوات العمل", ["جمع البيانات", "تجهيز البيانات وتنظيفها", "تدريب النموذج", "اختبار دقة النموذج", "استخدام النموذج للتنبؤ بحالات جديدة"]], ["أنواع تعلم الآلة", ["التعلم الموجه: يتعلم من أمثلة عليها إجابات صحيحة، مثل تصنيف الرسائل إلى مزعجة وغير مزعجة.", "التعلم غير الموجه: يكتشف أنماطا وتجمعات في بيانات ليس عليها إجابات.", "التعلم المعزز: يتعلم بالتجربة والمكافأة، مثل تعلم لعبة."]], ["أمثلة", ["اقتراح الأفلام والمنتجات", "كشف الاحتيال البنكي", "التنبؤ بالطقس", "تصفية البريد المزعج"]], ["مكانه في التسلسل", "جزء من الذكاء الاصطناعي، ويحتوي بداخله التعلم العميق الذي يعد نوعا متقدما منه."], ["المميزات والحدود", "جودة النتائج تعتمد على جودة البيانات، فالبيانات الناقصة أو المتحيزة تعطي نتائج ضعيفة أو غير عادلة."]], "rel": ["ai", "dl", "training", "data", "bias"]}, "dl": {"t": "التعلم العميق (DL)", "tag": "المستوى 3 من 4: داخل تعلم الآلة", "sum": "تعلم آلة يعتمد على شبكات عصبية متعددة الطبقات تستخرج الأنماط المعقدة.", "secs": [["التعريف", "التعلم العميق نوع من تعلم الآلة يستخدم شبكات عصبية اصطناعية ذات طبقات كثيرة (ولذلك سمي عميقا) لاستخراج الأنماط المعقدة من البيانات مثل الصور والصوت واللغة."], ["كيف يعمل؟", "تستقبل الطبقة الأولى البيانات الخام (مثل نقاط الصورة)، وكل طبقة بعدها تستخرج سمات أعلى مستوى: حواف ثم أشكال ثم أجزاء ثم الشيء كاملا. وخلال التدريب تعدل أوزان الاتصالات بين الوحدات حتى تقل الأخطاء."], ["لماذا انتشر؟", ["توفر كميات هائلة من البيانات", "تطور المعالجات القوية", "تحسن الخوارزميات وطرق التدريب"]], ["أمثلة", ["التعرف على الوجوه", "الترجمة الآلية", "تحويل الكلام إلى نص", "قراءة صور الأشعة"]], ["مكانه في التسلسل", "جزء من تعلم الآلة، وهو الأساس الذي بني عليه الذكاء الاصطناعي التوليدي."], ["المميزات والحدود", "يحقق دقة عالية في المهام المعقدة، لكنه يحتاج بيانات كبيرة وقدرة حوسبة عالية، ويصعب أحيانا تفسير سبب قرار الشبكة."]], "rel": ["ml", "genai", "nn", "model"]}, "genai": {"t": "الذكاء الاصطناعي التوليدي (GenAI)", "tag": "المستوى 4 من 4: داخل التعلم العميق", "sum": "نماذج تتعلم من البيانات ثم تنتج محتوى جديدا: نصوصا وصورا وأصواتا وأكوادا.", "secs": [["التعريف", "الذكاء الاصطناعي التوليدي نماذج تعلم عميق تتعلم أنماط البيانات ثم تنشئ محتوى جديدا يشبهها، بدل أن تكتفي بتصنيفها أو التنبؤ بها."], ["كيف يعمل؟", "تدرب النماذج على كميات ضخمة من البيانات لتتعلم كيف يتشكل المحتوى. وعند كتابة المستخدم طلبا (Prompt) يتوقع النموذج الناتج المناسب خطوة بخطوة، فنماذج اللغة مثلا تتوقع الكلمة التالية مرارا حتى تكتمل الإجابة."], ["أنواع المحتوى المولد", ["نصوص", "صور", "صوت وموسيقى", "فيديو", "أكواد برمجية"]], ["أمثلة", ["روبوتات المحادثة", "توليد الصور من وصف", "تلخيص النصوص", "المساعدة في كتابة الأكواد"]], ["مكانه في التسلسل", "أحدث مستوى في التسلسل، وهو جزء من التعلم العميق."], ["التحديات", ["الهلوسة: معلومات غير صحيحة تبدو مقنعة", "التحيز الموروث من البيانات", "الخصوصية وحماية المعلومات", "الحاجة إلى مراجعة النتائج دائما"]]], "rel": ["dl", "llm", "prompt", "halluc"]}, "algorithm": {"t": "الخوارزمية", "tag": "مصطلح", "sum": "خطوات محددة ومرتبة لحل مشكلة.", "secs": [["المعنى", "الخوارزمية مجموعة خطوات محددة ومرتبة تؤدي إلى حل مشكلة أو تنفيذ مهمة، وهي أساس عمل أي برنامج."], ["مثال", "خطوات ترتيب الأرقام من الأصغر إلى الأكبر. وفي تعلم الآلة هناك خوارزميات تعدل النموذج ليخطئ أقل."], ["علاقته بالتسلسل", "الذكاء الاصطناعي كله مبني على خوارزميات، وفي تعلم الآلة تتعلم الخوارزمية من البيانات بدل أن نحدد لها كل خطوة."]], "rel": ["ai", "ml", "model"]}, "data": {"t": "البيانات", "tag": "مصطلح", "sum": "المادة الخام التي يتعلم منها النموذج.", "secs": [["المعنى", "هي المعلومات التي يتعلم منها النموذج، وقد تكون أرقاما أو نصوصا أو صورا أو أصواتا."], ["مثال", "آلاف صور القطط والكلاب مع اسم كل صورة لتدريب نموذج على التمييز بينهما."], ["علاقته بالتسلسل", "كلما زادت جودة البيانات وتنوعها تحسن أداء النموذج، ويحتاج كل مستوى (ML ثم DL ثم GenAI) إلى بيانات أكبر من الذي قبله."]], "rel": ["ml", "training", "bias"]}, "model": {"t": "النموذج", "tag": "مصطلح", "sum": "ناتج التدريب الذي يعطي توقعات أو إجابات.", "secs": [["المعنى", "النموذج هو الناتج بعد التدريب: برنامج يحمل ما تعلمه من البيانات ويستخدمه لإعطاء توقعات أو إجابات."], ["مثال", "نموذج يتوقع هل الرسالة مزعجة أم لا بعد تدريبه على رسائل سابقة."], ["علاقته بالتسلسل", "في التعلم العميق يتكون النموذج من شبكة عصبية، وفي التوليدي يكون نموذجا ضخما قادرا على إنتاج محتوى."]], "rel": ["training", "nn", "dl"]}, "training": {"t": "التدريب", "tag": "مصطلح", "sum": "مرحلة تعلم النموذج من البيانات.", "secs": [["المعنى", "التدريب مرحلة يعرض فيها النموذج على البيانات ليضبط عناصره الداخلية ويقلل أخطاءه."], ["مثال", "تعرض على النموذج صورة ويطلب منه تسميتها، فإذا أخطأ تعدلت أوزانه قليلا، ويتكرر ذلك ملايين المرات."], ["علاقته بالتسلسل", "هو قلب تعلم الآلة، والتعلم العميق والتوليدي يحتاجان تدريبا أطول وأكبر."]], "rel": ["model", "data", "ml"]}, "nn": {"t": "الشبكة العصبية", "tag": "مصطلح", "sum": "الأساس الذي يقوم عليه التعلم العميق.", "secs": [["المعنى", "نظام مستوحى من الدماغ، يتكون من طبقات من الوحدات (العصبونات) المرتبطة ببعضها، ولكل ارتباط وزن يتغير أثناء التدريب."], ["مثال", "شبكة تستقبل صورة رقم مكتوب بخط اليد وتخرج الرقم الذي تعتقده."], ["علاقته بالتسلسل", "هي أساس التعلم العميق، وكلما زادت طبقاتها صارت أعمق."]], "rel": ["dl", "model", "training"]}, "llm": {"t": "نموذج اللغة الكبير (LLM)", "tag": "مصطلح", "sum": "نموذج توليدي مدرب على كميات ضخمة من النصوص.", "secs": [["المعنى", "نموذج لغة كبير مدرب على كميات ضخمة من النصوص، يفهم الأسئلة ويولد نصوصا مترابطة."], ["مثال", "روبوتات المحادثة التي تجيب وتلخص وتترجم."], ["علاقته بالتسلسل", "هو من أشهر تطبيقات الذكاء الاصطناعي التوليدي، ويعتمد على التعلم العميق وبنية المحول (Transformer)."]], "rel": ["genai", "prompt", "halluc"]}, "bias": {"t": "التحيز", "tag": "مصطلح", "sum": "نتائج غير عادلة بسبب بيانات غير متوازنة.", "secs": [["المعنى", "ميل النموذج إلى نتائج غير عادلة أو غير متوازنة بسبب نقص أو انحياز في بيانات التدريب."], ["مثال", "نموذج لم يتدرب إلا على لهجة واحدة فيخطئ في فهم لهجات أخرى."], ["علاقته بالتسلسل", "يظهر في كل المستويات، لكن خطره يزيد في التعلم العميق والتوليدي لأنهما يتعلمان من بيانات ضخمة يصعب مراجعتها بالكامل."]], "rel": ["data", "genai", "halluc"]}, "halluc": {"t": "الهلوسة", "tag": "مصطلح", "sum": "معلومة خاطئة تبدو مقنعة من نموذج توليدي.", "secs": [["المعنى", "أن يقدم نموذج توليدي معلومة تبدو مقنعة لكنها خاطئة أو غير موجودة."], ["مثال", "أن يذكر مرجعا أو تاريخا لا وجود له بثقة كاملة."], ["علاقته بالتسلسل", "مشكلة خاصة بالذكاء الاصطناعي التوليدي لأنه يتوقع الناتج الأرجح لا الأصح، ولذلك يجب التأكد من المعلومات من مصادر موثوقة."]], "rel": ["genai", "llm", "prompt"]}, "prompt": {"t": "الأمر (Prompt)", "tag": "مصطلح", "sum": "الطلب الذي يوجه النموذج التوليدي.", "secs": [["المعنى", "هو الطلب أو النص الذي يكتبه المستخدم ليوجه نموذجا توليديا."], ["مثال", "اشرح العلاقة بين تعلم الآلة والتعلم العميق في خمسة أسطر لطالب إعدادي."], ["علاقته بالتسلسل", "كلما كان الأمر أوضح وأكثر تحديدا كانت إجابة النموذج التوليدي أفضل."]], "rel": ["genai", "llm", "halluc"]}};
+  var homeEl = document.getElementById("homeview");
+  var detEl = document.getElementById("detail");
+  var body = document.getElementById("dbody");
+  var savedY = 0;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text) { e.textContent = text; }
+    return e;
+  }
+  function link(text, href, cls) {
+    var a = el("a", cls, text); a.href = href; return a;
+  }
+  function render(id) {
+    var d = T[id];
+    body.textContent = "";
+    var crumb = el("div", "crumb");
+    crumb.appendChild(link("الرئيسية", "#home"));
+    crumb.appendChild(document.createTextNode(" › "));
+    crumb.appendChild(link(d.tag === "مصطلح" ? "المصطلحات" : "المستويات", d.tag === "مصطلح" ? "#terms" : "#levels"));
+    crumb.appendChild(document.createTextNode(" › " + d.t));
+    body.appendChild(crumb);
+    body.appendChild(el("span", "pill", d.tag));
+    body.appendChild(el("h1", "dtitle", d.t));
+    body.appendChild(el("div", "sum", d.sum));
+    d.secs.forEach(function (s) {
+      var box = el("div", "dsec");
+      box.appendChild(el("h2", "", s[0]));
+      if (typeof s[1] === "string") { box.appendChild(el("p", "", s[1])); }
+      else {
+        var ul = el("ul");
+        s[1].forEach(function (x) { ul.appendChild(el("li", "", x)); });
+        box.appendChild(ul);
+      }
+      body.appendChild(box);
+    });
+    var h = el("h2", "drel", "مواضيع ذات صلة");
+    body.appendChild(h);
+    var grid = el("div", "rel");
+    d.rel.forEach(function (r) {
+      var a = link(T[r].t, "#t-" + r);
+      a.appendChild(el("small", "", T[r].sum));
+      grid.appendChild(a);
+    });
+    body.appendChild(grid);
+    body.appendChild(link("العودة إلى الصفحة الرئيسية", "#home", "btn"));
+    document.title = d.t + " | الذكاء الاصطناعي";
+  }
+  function show() {
+    var h = location.hash || "";
+    var id = h.indexOf("#t-") === 0 ? h.slice(3) : "";
+    if (id && T[id]) {
+      if (!homeEl.hidden) { savedY = window.pageYOffset; }
+      render(id);
+      homeEl.hidden = true; detEl.hidden = false;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      var wasDetail = homeEl.hidden;
+      homeEl.hidden = false; detEl.hidden = true;
+      document.title = "التسلسل الهيكلي للذكاء الاصطناعي";
+      var target = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+      if (target) { if (wasDetail) { target.scrollIntoView({ behavior: "instant" }); } }
+      else if (wasDetail) { window.scrollTo({ top: savedY, behavior: "instant" }); }
+    }
+    spy();
+  }
+  var navEl = document.getElementById("mainnav");
+  var navLinks = Array.prototype.slice.call(navEl.querySelectorAll("a"));
+  var spyMap = { home: "home", intro: "home", levels: "levels", compare: "levels", uses: "uses", pros: "uses", history: "history", terms: "terms", faq: "faq", quiz: "faq", ethics: "ethics", future: "ethics", end: "ethics", team: "team", refs: "refs" };
+  var spyIds = Object.keys(spyMap);
+  var lastOn = "";
+  function setOn(name) {
+    if (name === lastOn) { return; }
+    lastOn = name;
+    navLinks.forEach(function (a) {
+      var on = name && a.getAttribute("href") === "#" + name;
+      a.className = on ? "on" : "";
+      if (on) { a.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" }); }
+    });
+  }
+  function spy() {
+    if (homeEl.hidden) { setOn(""); return; }
+    var cur = "home";
+    spyIds.forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e && e.getBoundingClientRect().top <= 140) { cur = id; }
+    });
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) { cur = "refs"; }
+    setOn(spyMap[cur]);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; spy(); });
+  });
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
